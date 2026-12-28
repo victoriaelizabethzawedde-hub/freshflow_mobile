@@ -1,0 +1,55 @@
+name: freshflow
+description: "FreshFlow — intelligent pantry tracking, meal planning, and dynamic grocery management."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  provider: ^6.1.2
+
+  # Local persistence & files
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # UI / styling
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  cached_network_image: ^3.4.1
+  fl_chart: ^0.69.2
+  shimmer: ^3.0.0
+  table_calendar: ^3.1.2
+
+  # Utilities
+  intl: ^0.19.0
+  uuid: ^4.5.1
+  collection: ^1.18.0
+
+  # Platform integrations
+  image_picker: ^1.1.2
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
+  url_launcher: ^6.3.1
+  permission_handler: ^11.3.1
+
+  # Cupertino icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
