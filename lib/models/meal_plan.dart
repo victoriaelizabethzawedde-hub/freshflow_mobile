@@ -1,5 +1,9 @@
 import 'recipe.dart';
 
+// Re-export so files that only import meal_plan.dart can also use
+// MealType / MealTypeX / Recipe (Dart imports are NOT transitive).
+export 'recipe.dart';
+
 /// A planned recipe on a given day + meal slot.
 class MealEntry {
   final String id;
@@ -46,34 +50,13 @@ class MealEntry {
       };
 
   factory MealEntry.fromJson(Map<String, dynamic> json) {
-        final id = json['id'];
-        if (id is! String || id.isEmpty) {
-          throw const FormatException('Meal entry is missing a valid id.');
-        }
-
-        final rawDate = json['date'];
-        final date = rawDate is String ? DateTime.tryParse(rawDate) : null;
-        if (date == null) {
-          throw const FormatException('Meal entry is missing a valid date.');
-        }
-
-        final recipeId = json['recipeId'];
-        if (recipeId is! String || recipeId.isEmpty) {
-          throw const FormatException('Meal entry is missing a valid recipe id.');
-        }
-
-        final rawMealType = json['mealType'];
-        final rawRecipeTitle = json['recipeTitle'];
-        final rawCooked = json['cooked'];
     return MealEntry(
-          id: id,
-          date: date,
-          mealType: MealTypeX.fromString(
-            rawMealType is String ? rawMealType : null,
-          ),
-          recipeId: recipeId,
-      recipeTitle: rawRecipeTitle is String ? rawRecipeTitle : '',
-          cooked: rawCooked is bool ? rawCooked : false,
+      id: json['id'] as String,
+      date: DateTime.parse(json['date'] as String),
+      mealType: MealTypeX.fromString(json['mealType'] as String?),
+      recipeId: json['recipeId'] as String,
+      recipeTitle: json['recipeTitle'] as String? ?? '',
+      cooked: json['cooked'] as bool? ?? false,
     );
   }
 }
